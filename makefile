@@ -15,9 +15,13 @@ test_encode: test_encode.c encode.c $(FF) finite_field_arithmetic.h
 test_decode: test_decode.c decode.c encode.c $(FF) finite_field_arithmetic.h
 	$(CC) $(CFLAGS) -o $@ test_decode.c decode.c encode.c $(FF)
 
+#Task 3.3: Welch-Berlekamp linear system 
+test_wb: test_wb.c wb.c encode.c $(FF) finite_field_arithmetic.h
+	$(CC) $(CFLAGS) -o $@ test_wb.c wb.c encode.c $(FF)
+	
 test: all
 	./test_encode
 	./test_decode
-
+	./test_wb
 clean:
-	rm -f test_encode test_decode
+	rm -f test_encode test_decode test_wb
